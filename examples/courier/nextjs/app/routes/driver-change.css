@@ -1,0 +1,10 @@
+/* «Cambiar conductor»'s popup. It borrows the routes screen's select (.rt-filter in
+   routes.css), the wizard's red banner and green button (.nw-banner, .nw-btn in
+   new-shipment.css) and the popup frame (ApiModal). */
+
+.rd-form { display: flex; flex-direction: column; gap: .8rem; }
+.rd-form .rd-current { font-size: .86rem; }
+.rd-form label { display: block; margin-bottom: .3rem; font-size: .7rem; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; color: var(--text-soft); }
+.rd-form select { width: 100%; }
+.rd-form .rd-note { font-size: .78rem; color: var(--text-soft); }
+.rd-form .rd-actions { display: flex; justify-content: flex-end; gap: .5rem; }

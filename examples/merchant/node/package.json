@@ -1,0 +1,13 @@
+{
+    "name": "tupaquete-example-node",
+    "private": true,
+    "version": "1.0.0",
+    "description": "Minimal tupaquete.net API integration example — HMAC signing, tracking, problem+json error handling",
+    "type": "module",
+    "engines": {
+        "node": ">=20.6"
+    },
+    "scripts": {
+        "track": "node key-check/track.mjs"
+    }
+}

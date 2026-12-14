@@ -1,0 +1,44 @@
+/* Editing a route from its detail — copied from the static viewer
+   (examples/shared/viewer-template.html), where the same rules style the same markup. */
+.rt-btn.save { background: #059669; color: #fff; border-color: #059669; }
+.rt-btn.save:hover:not(:disabled) { background: #047857; }
+.rt-btn.ghost.ed-discard { color: var(--text-soft); }
+.ed-head { display: inline-flex; align-items: center; gap: .4rem; }
+.ed-head:empty { display: none; }
+.ed-grip { flex: none; display: grid; color: var(--text-soft); cursor: grab; }
+.ed-grip svg { width: .85rem; height: .85rem; }
+.ed-grip.off { visibility: hidden; }
+.rt-stop.ed-drag { cursor: grab; }
+.rt-stop.ed-over { border-color: #60a5fa; box-shadow: 0 0 0 3px rgb(96 165 250 / .25); }
+.rt-stop.ed-added { background: color-mix(in srgb, #3b82f6 5%, var(--surface)); }
+.rt-mini.new { background: rgb(59 130 246 / .14); color: var(--rt-blue); }
+.ed-notices { display: flex; flex-direction: column; gap: .5rem; margin-bottom: .75rem; }
+.ed-notices .rb-warning { margin-top: 0; }
+.rb-warning svg { width: .95rem; height: .95rem; flex: none; margin-top: .1rem; }
+.rb-end.ed-end { margin: 0 0 .75rem; }
+.ed-end .rb-warning { margin-top: .3rem; }
+.ed-avail { margin-bottom: .75rem; }
+.ed-avail-toggle { display: flex; width: 100%; align-items: center; justify-content: space-between; padding: .6rem 1rem; border: 1px dashed var(--line); border-radius: .5rem;
+    background: color-mix(in srgb, var(--line) 15%, var(--surface)); color: var(--text-soft); font: inherit; cursor: pointer; }
+.ed-avail-toggle:hover { border-color: #93c5fd; }
+.ed-avail-toggle .lbl { display: inline-flex; align-items: center; gap: .5rem; font-size: .72rem; font-weight: 600; text-transform: uppercase; letter-spacing: .05em; }
+.ed-avail-toggle .pill { min-width: 1.25rem; height: 1.25rem; padding: 0 .4rem; border-radius: 99px; display: inline-flex; align-items: center; justify-content: center;
+    background: rgb(245 158 11 / .18); color: #b45309; font-size: .62rem; font-weight: 700; }
+.ed-avail-toggle svg { width: 1rem; height: 1rem; }
+.ed-avail-grid { margin-top: .5rem; max-height: 15rem; overflow-y: auto; display: grid; gap: .5rem; grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); }
+.ed-avail-grid .rb-stop { cursor: pointer; }
+.ed-avail-grid .rb-stop.off { opacity: .5; cursor: not-allowed; }
+.ed-avail-grid .rb-stop:hover .rb-add { background: #3b82f6; color: #fff; }
+.ed-ask { display: flex; flex-direction: column; gap: .8rem; }
+.ed-ask .head { display: flex; gap: .7rem; align-items: flex-start; }
+.ed-ask .head p { margin: 0; font-size: .86rem; }
+.ed-ask .ico { flex: none; width: 2.2rem; height: 2.2rem; border-radius: 50%; display: grid; place-items: center; background: rgb(245 158 11 / .15); color: #d97706; }
+.ed-ask .ico svg { width: 1.1rem; height: 1.1rem; }
+.ed-ask ul { list-style: none; margin: 0; padding: 0; border: 1px solid var(--line); border-radius: .5rem; max-height: 12rem; overflow-y: auto; }
+.ed-ask li { display: flex; flex-direction: column; gap: .1rem; padding: .5rem .7rem; font-size: .78rem; border-top: 1px solid var(--line); }
+.ed-ask li:first-child { border-top: 0; }
+.ed-ask .ref { font-family: ui-monospace, Menlo, monospace; font-weight: 700; }
+.ed-ask .who, .ed-ask .where, .ed-ask .count { color: var(--text-soft); }
+.ed-ask .count { margin: 0; font-size: .76rem; }
+.ed-ask .rb-warning { margin-top: 0; }
+.ed-ask .actions { display: flex; justify-content: flex-end; gap: .5rem; }

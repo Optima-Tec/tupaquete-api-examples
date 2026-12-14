@@ -1,0 +1,76 @@
+/* «Envíos» — the admin's «Búsqueda de envíos» — and the receipt popup: the same styles as the
+   static viewers (examples/shared/viewer-template.html), so every stack shows them the same way.
+   The routes styles the screen borrows from the static viewer (the blue token, the filter select
+   and the refusal line) are repeated here: the merchant copy has no routes screen. The red banner
+   and the buttons are the wizard's (new-shipment.css). */
+:root { --rt-blue: #2563eb; }
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) { --rt-blue: #93c5fd; }
+}
+:root[data-theme="dark"] { --rt-blue: #93c5fd; }
+.rt-filter { font: inherit; font-size: .78rem; height: 2rem; padding: 0 .55rem; border-radius: .5rem; border: 1px solid var(--line); background: var(--surface); color: var(--text); max-width: 14rem; }
+.rt-empty { padding: 3rem 1rem; text-align: center; font-size: .875rem; color: #94a3b8; }
+.rt-empty .rid { font-size: .72rem; margin-top: .6rem; font-family: ui-monospace, monospace; }
+/* ── «Búsqueda de envíos» and the receipt popup ── */
+.sh-section { display: flex; flex-direction: column; gap: .8rem; margin-top: 1rem; }
+.sh-search { position: relative; }
+.sh-search svg { position: absolute; left: .85rem; top: 50%; width: 1rem; height: 1rem; transform: translateY(-50%); color: var(--text-soft); }
+.sh-search input { width: 100%; padding: .65rem .9rem .65rem 2.4rem; border: 1px solid var(--line); border-radius: .75rem; background: var(--surface); color: var(--text); font: inherit; font-size: .88rem; box-shadow: 0 1px 2px rgb(15 23 42 / .05); }
+.sh-search input:focus { outline: none; border-color: var(--brand); box-shadow: 0 0 0 1px var(--brand); }
+.sh-filters { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; }
+.sh-chips, .sh-seg { display: flex; flex-wrap: wrap; gap: .15rem; padding: .2rem; border: 1px solid var(--line); border-radius: .6rem; background: var(--surface); }
+.sh-chips button, .sh-seg button { font: inherit; font-size: .72rem; font-weight: 500; border: 0; border-radius: .4rem; padding: .35rem .6rem; background: transparent; color: var(--text-soft); cursor: pointer; }
+.sh-chips button:hover, .sh-seg button:hover { background: color-mix(in srgb, var(--line) 50%, transparent); }
+.sh-seg button.on { background: var(--brand); color: #fff; }
+.sh-chip.on { color: #fff; box-shadow: 0 1px 2px rgb(15 23 42 / .15); }
+.sh-chip.on.assigned { background: #f59e0b; } .sh-chip.on.in_transit { background: #3b82f6; } .sh-chip.on.at_branch { background: #8b5cf6; }
+.sh-chip.on.delivered { background: #10b981; } .sh-chip.on.failed { background: #ef4444; } .sh-chip.on.return_pending { background: #f97316; }
+.sh-chip.on.returned { background: #78716c; } .sh-chip.on.cancelled { background: #64748b; }
+.sh-count { font-size: .74rem; color: var(--text-soft); }
+.sh-cards { display: flex; flex-direction: column; gap: .5rem; margin-top: .4rem; }
+.sh-card { border: 1px solid var(--line); border-radius: .75rem; background: var(--surface); box-shadow: 0 1px 2px rgb(15 23 42 / .05); }
+.sh-row { display: flex; align-items: center; }
+.sh-toggle { flex: 1; min-width: 0; display: flex; align-items: center; gap: .75rem; padding: .75rem 1rem; border: 0; background: transparent; color: inherit; font: inherit; text-align: left; cursor: pointer; border-radius: .75rem; }
+.sh-toggle:hover { background: color-mix(in srgb, var(--line) 30%, transparent); }
+.sh-ids { flex: none; display: flex; flex-direction: column; align-items: flex-start; gap: .2rem; }
+.sh-order { font-family: ui-monospace, Menlo, monospace; font-size: .72rem; color: var(--text-soft); }
+.sh-ref { flex: none; font-family: ui-monospace, Menlo, monospace; font-size: .74rem; font-weight: 500; background: color-mix(in srgb, var(--line) 60%, transparent); border-radius: .35rem; padding: .12rem .45rem; color: var(--text-soft); }
+.sh-who { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.sh-who strong { font-size: .86rem; font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sh-who small { font-size: .74rem; color: var(--text-soft); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sh-status { flex: none; font-size: .62rem; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; border-radius: 99px; padding: .15rem .5rem; }
+.sh-status.assigned { background: rgb(245 158 11 / .16); color: #b45309; } .sh-status.in_transit { background: rgb(59 130 246 / .14); color: var(--rt-blue); }
+.sh-status.at_branch { background: rgb(139 92 246 / .14); color: #6d28d9; } .sh-status.delivered { background: rgb(16 185 129 / .14); color: var(--rt-emerald); }
+.sh-status.failed { background: rgb(239 68 68 / .12); color: var(--rt-red); } .sh-status.return_pending { background: rgb(249 115 22 / .14); color: #c2410c; }
+.sh-status.returned { background: rgb(120 113 108 / .14); color: #57534e; } .sh-status.cancelled { background: rgb(100 116 139 / .12); color: var(--text-soft); }
+.sh-date { flex: none; font-size: .7rem; color: var(--text-soft); }
+.sh-chev svg { width: 1rem; height: 1rem; color: var(--text-soft); transition: transform .2s; }
+.sh-card.open .sh-chev svg { transform: rotate(180deg); }
+.sh-print { flex: none; margin-right: .6rem; width: 2rem; height: 2rem; display: grid; place-items: center; border: 1px solid transparent; border-radius: .45rem; background: transparent; color: var(--text-soft); cursor: pointer; }
+.sh-print svg { width: .95rem; height: .95rem; }
+.sh-print:hover:not(:disabled) { color: #2563eb; background: rgb(59 130 246 / .1); }
+.sh-print:disabled { opacity: .5; cursor: not-allowed; }
+.sh-detail { border-top: 1px solid var(--line); padding: 1rem; display: flex; flex-direction: column; gap: .8rem; font-size: .84rem; }
+.sh-detail h6 { font-size: .68rem; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; color: var(--text-soft); margin-bottom: .25rem; }
+.sh-detail .soft { color: var(--text-soft); font-size: .78rem; }
+.sh-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: .9rem 1.4rem; }
+.sh-notes { border: 1px solid rgb(245 158 11 / .4); background: rgb(245 158 11 / .08); color: #92400e; border-radius: .5rem; padding: .55rem .75rem; }
+.sh-foot { font-size: .72rem; color: var(--text-soft); }
+.sh-empty { text-align: center; display: flex; flex-direction: column; gap: .3rem; padding: 2.5rem 1rem; color: var(--text-soft); font-size: .8rem; }
+.sh-empty strong { color: var(--text); font-size: .9rem; }
+.sh-more { margin: .6rem auto 0; display: flex; border: 0; border-radius: .5rem; padding: .5rem 1rem; font: inherit; font-size: .84rem; font-weight: 500; background: color-mix(in srgb, var(--line) 60%, transparent); color: var(--text); cursor: pointer; }
+.sh-tabs { display: flex; gap: .2rem; border-bottom: 1px solid var(--line); margin-bottom: .8rem; }
+.sh-tabs button { font: inherit; font-size: .82rem; font-weight: 600; border: 0; border-bottom: 2px solid transparent; background: transparent; color: var(--text-soft); padding: .5rem .8rem; cursor: pointer; }
+.sh-tabs button.on { color: var(--brand); border-bottom-color: var(--brand); }
+.sh-paper { display: flex; justify-content: center; background: color-mix(in srgb, var(--line) 45%, var(--surface)); border-radius: .6rem; padding: 1rem; }
+.sh-frame { width: 320px; min-height: 420px; border: 0; background: #fff; box-shadow: 0 6px 18px rgb(15 23 42 / .18); }
+.sh-actions { display: flex; justify-content: center; margin-top: .8rem; }
+.sh-actions .nw-btn svg, .nw-success .nw-btn svg { width: .95rem; height: .95rem; }
+.sh-own { display: flex; gap: 1.2rem; align-items: flex-start; flex-wrap: wrap; margin-bottom: .8rem; }
+.sh-qr { width: 132px; height: 132px; background: #fff; border: 1px solid var(--line); border-radius: .4rem; padding: .4rem; }
+.sh-own dl { flex: 1; min-width: 14rem; display: grid; grid-template-columns: max-content 1fr; gap: .35rem .9rem; font-size: .82rem; margin: 0; }
+.sh-own dt { color: var(--text-soft); font-size: .72rem; text-transform: uppercase; letter-spacing: .05em; padding-top: .1rem; }
+.sh-own dd { margin: 0; word-break: break-all; }
+@media (max-width: 720px) { .sh-date { display: none; } .sh-ids { display: none; } }
+
+.sh-print.rt-gap { border: 1px dashed var(--text-soft); }

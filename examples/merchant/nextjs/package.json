@@ -1,0 +1,24 @@
+{
+    "name": "tupaquete-example-nextjs",
+    "private": true,
+    "version": "1.0.0",
+    "description": "tupaquete.net API integration example for Next.js \u2014 server-side HMAC signing via a Route Handler",
+    "scripts": {
+        "dev": "next dev -p 4326",
+        "build": "next build",
+        "start": "next start -p 4326",
+        "typecheck": "tsc --noEmit"
+    },
+    "dependencies": {
+        "leaflet": "^1.9.4",
+        "next": "^16.1.6",
+        "react": "^19.2.4",
+        "react-dom": "^19.2.4"
+    },
+    "devDependencies": {
+        "@types/leaflet": "^1.9.22",
+        "@types/node": "^24.10.1",
+        "@types/react": "^19.2.4",
+        "typescript": "^5.9.3"
+    }
+}

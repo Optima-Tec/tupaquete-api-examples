@@ -1,0 +1,25 @@
+tupaquete.net API Examples License
+
+Copyright (c) 2026 Optima Tec. All rights reserved, except as granted below.
+
+1. Permission. Free of charge, you may use, copy and modify this code, and
+   include it in your own software, only:
+   (a) if you are a commercial partner of Optima Tec, to build and run your
+       integration with the tupaquete.net API; or
+   (b) to evaluate or test tupaquete.net services.
+
+2. Restrictions. You may not use this code for any other purpose, and you may
+   not sell, sublicense or redistribute it on its own. Copies included in your
+   integration must keep this notice.
+
+3. Trademarks. This license grants no rights to the TuPaquete name or logo,
+   which are trademarks of Optima Tec. Access to the API is governed by your
+   service agreement and your API credentials, not by this license.
+
+4. Termination. Your rights under this license end automatically if you breach
+   it, or, for an integration, when your access to the tupaquete.net API ends.
+
+5. No warranty. THE CODE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+   EXPRESS OR IMPLIED. IN NO EVENT SHALL OPTIMA TEC BE LIABLE FOR ANY CLAIM,
+   DAMAGES OR OTHER LIABILITY ARISING FROM, OUT OF OR IN CONNECTION WITH THE
+   CODE OR ITS USE.

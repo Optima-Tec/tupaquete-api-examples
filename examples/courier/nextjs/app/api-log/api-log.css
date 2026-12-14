@@ -1,0 +1,49 @@
+/* The API popups — the same styles as the static viewers (examples/shared/viewer-template.html):
+   what each screen asked the API and what it answered, plus the "what the API returns" legend,
+   behind buttons, so the screens stay like the admin's. The overlay and the modal frame are the
+   directory's (.dir-overlay, .dir-modal, .btn-sm in directory.css). */
+.api-tools { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: .4rem; margin-top: .55rem; }
+.api-btn {
+    display: inline-flex; align-items: center; gap: .35rem; height: 1.9rem; padding: 0 .7rem;
+    font: inherit; font-size: .74rem; font-weight: 600; color: var(--text-soft); cursor: pointer;
+    background: var(--surface); border: 1px solid var(--line); border-radius: 99px;
+}
+.api-btn:hover { color: var(--brand); border-color: rgb(0 153 219 / .45); }
+.api-btn code { font-family: ui-monospace, Menlo, monospace; font-size: .72rem; }
+.api-btn .count { font-size: .64rem; border-radius: 99px; padding: .02rem .4rem; background: rgb(0 153 219 / .12); color: var(--brand); }
+.dir-modal.wide { max-width: 56rem; display: flex; flex-direction: column; max-height: calc(100vh - 2rem); }
+.dir-modal.wide .body { overflow-y: auto; }
+.api-log { display: flex; flex-direction: column; gap: .8rem; }
+.api-entry { border: 1px solid var(--line); border-radius: .7rem; overflow: hidden; }
+.api-entry-head { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; padding: .55rem .8rem; background: color-mix(in srgb, var(--line) 30%, var(--surface)); }
+.api-entry-head code { font-family: ui-monospace, Menlo, monospace; font-size: .8rem; font-weight: 600; word-break: break-all; }
+.api-entry-head .grow { flex: 1; }
+.api-entry-head .soft { font-size: .72rem; color: var(--text-soft); }
+.api-entry .part { padding: .55rem .8rem; border-top: 1px solid var(--line); }
+.api-entry .part-title { display: flex; align-items: center; justify-content: space-between; font-size: .68rem; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--text-soft); margin-bottom: .35rem; }
+.api-entry pre { margin: 0; max-height: 22rem; overflow: auto; font: .74rem/1.5 ui-monospace, Menlo, monospace; background: #0b1220; color: #e2e8f0; border-radius: .5rem; padding: .7rem .85rem; }
+.api-entry .rid { font-size: .7rem; color: var(--text-soft); font-family: ui-monospace, monospace; margin-top: .35rem; }
+.api-empty { font-size: .86rem; color: var(--text-soft); text-align: center; padding: 1.5rem .5rem; }
+.api-intro { font-size: .8rem; color: var(--text-soft); margin: 0 0 .8rem; }
+.api-log-bar { display: flex; align-items: flex-start; justify-content: space-between; gap: .8rem; margin: 0 0 .8rem; }
+.api-log-bar .api-intro { margin: 0; }
+.legend-modal .legend { margin-top: 0; }
+.legend-modal .notice { margin: 0 0 .8rem; }
+
+/* ── API notifications: bottom-right toasts, one per action, that open the call's detail ── */
+.api-toasts { position: fixed; right: 1rem; bottom: 1rem; z-index: 1050; display: flex; flex-direction: column-reverse; gap: .5rem; width: min(24rem, calc(100vw - 2rem)); pointer-events: none; }
+.api-toast {
+    pointer-events: auto; display: flex; align-items: center; gap: .55rem; padding: .6rem .75rem;
+    background: var(--surface); color: var(--text); border: 1px solid var(--line); border-left: 4px solid var(--success);
+    border-radius: .7rem; box-shadow: 0 10px 30px rgb(2 6 23 / .18); cursor: pointer; font: inherit; text-align: left; width: 100%;
+    animation: api-toast-in .25s ease-out; transition: opacity .3s ease, transform .3s ease;
+}
+.api-toast.leaving { opacity: 0; transform: translateX(1rem); }
+.api-toast.warn { border-left-color: var(--warning); }
+.api-toast.bad { border-left-color: var(--error); }
+.api-toast .what { flex: 1; min-width: 0; }
+.api-toast .what code { display: block; font-family: ui-monospace, Menlo, monospace; font-size: .76rem; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.api-toast .what small { display: block; font-size: .68rem; color: var(--text-soft); margin-top: .1rem; }
+.api-toast .status-badge { flex: none; }
+@keyframes api-toast-in { from { opacity: 0; transform: translateY(.6rem); } to { opacity: 1; transform: none; } }
+.theme-btn.api-toggle.off { opacity: .45; }

@@ -1,0 +1,18 @@
+/* "Errores y límites": one card per family, one row per case — the same styles as the static
+   viewers (examples/shared/viewer-template.html). The buttons are the directory's
+   (.btn-primary, .btn-sm in directory.css); the status badge is the page's (globals.css). */
+.errors-root .card { margin-top: 1rem; }
+.errors-root .err-intro { margin-top: 0; }
+.err-list { list-style: none; padding: 0; margin-top: .6rem; display: flex; flex-direction: column; }
+.err-case { display: flex; align-items: flex-start; gap: .8rem; padding: .8rem 0; border-top: 1px solid var(--line); }
+.err-case:first-child { border-top: 0; }
+.err-case .status-badge { flex: none; margin-top: .1rem; min-width: 2.6rem; text-align: center; }
+.err-main { flex: 1; min-width: 0; }
+.err-title { font-size: .9rem; font-weight: 600; display: flex; flex-wrap: wrap; align-items: center; gap: .45rem; }
+.err-main p { font-size: .8rem; color: var(--text); margin-top: .25rem; }
+.err-main p.soft { color: var(--text-soft); }
+.err-actions { flex: none; display: flex; flex-direction: column; gap: .35rem; align-items: stretch; }
+.err-actions .btn-primary { font-size: .74rem; padding: .32rem .8rem; }
+.err-kind { font-size: .6rem; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; border-radius: 99px; padding: .08rem .45rem; border: 1px solid var(--line); color: var(--text-soft); }
+.err-kind.live { color: var(--success); border-color: rgb(16 185 129 / .45); }
+@media (max-width: 720px) { .err-case { flex-wrap: wrap; } .err-actions { flex-direction: row; width: 100%; justify-content: flex-end; } }

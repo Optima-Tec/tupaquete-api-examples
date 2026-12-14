@@ -1,0 +1,105 @@
+/* The new-shipment wizard — the same styles as the static viewers (examples/shared/viewer-template.html),
+   so every stack shows the admin panel's "Nuevo Envío" the same way. The tokens it borrows from the
+   static viewer's routes styles (the alternate row surface, the error red, the success emerald and the
+   warning amber) are defined here. */
+:root { --rt-red: #b91c1c; --rt-row-alt: #f8fafc; --rt-emerald: #047857; --rt-amber: #b45309; }
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) { --rt-red: #fca5a5; --rt-row-alt: #0d1627; --rt-emerald: #6ee7b7; --rt-amber: #fcd34d; }
+}
+:root[data-theme="dark"] { --rt-red: #fca5a5; --rt-row-alt: #0d1627; --rt-emerald: #6ee7b7; --rt-amber: #fcd34d; }
+.legend .off { background: var(--pending); }
+/* ── New shipment — the admin's "Nuevo Envío" wizard: type toggle, three steps, one panel per
+   step, and "Crear Envío" at the end (a gap where the server does not forward the POST). ── */
+.nw-card { background: color-mix(in srgb, var(--surface) 85%, transparent); border: 1px solid var(--line); border-radius: 1rem; box-shadow: var(--shadow); overflow: hidden; margin-top: 1rem; }
+.nw-head { padding: 1rem 1.25rem; border-bottom: 1px solid var(--line); background: color-mix(in srgb, var(--surface) 60%, transparent); }
+.nw-head h2 { font-size: .9rem; font-weight: 600; }
+.nw-head p { font-size: .75rem; color: var(--text-soft); margin-top: .15rem; }
+.nw-body { padding: 1.25rem; display: flex; flex-direction: column; gap: 1.1rem; }
+.nw-toggle { display: grid; grid-template-columns: 1fr 1fr; gap: .25rem; padding: .25rem; border-radius: .5rem; background: color-mix(in srgb, var(--line) 55%, transparent); border: 1px solid color-mix(in srgb, var(--line) 60%, transparent); }
+.nw-toggle button { display: inline-flex; align-items: center; justify-content: center; gap: .4rem; font: inherit; font-size: .82rem; font-weight: 600; padding: .5rem; border-radius: .4rem; border: 1px solid transparent; background: transparent; color: var(--text-soft); cursor: pointer; }
+.nw-toggle button svg { width: 1rem; height: 1rem; }
+.nw-toggle button.on { background: var(--surface); color: #2563eb; border-color: rgb(191 219 254 / .6); box-shadow: 0 1px 2px rgb(2 6 23 / .08); }
+.nw-steps { display: flex; align-items: flex-start; justify-content: center; gap: 0; }
+.nw-step { display: flex; flex-direction: column; align-items: center; gap: .3rem; width: 6rem; background: none; border: 0; font: inherit; padding: 0; cursor: default; }
+.nw-step.done { cursor: pointer; }
+.nw-dot { width: 2.25rem; height: 2.25rem; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; background: color-mix(in srgb, var(--line) 80%, transparent); color: #94a3b8; }
+.nw-dot svg { width: 1rem; height: 1rem; }
+.nw-step.active .nw-dot { background: #2563eb; color: #fff; box-shadow: 0 0 0 4px rgb(37 99 235 / .2); }
+.nw-step.done .nw-dot { background: #10b981; color: #fff; }
+.nw-step span.label { font-size: .6875rem; font-weight: 600; color: #94a3b8; }
+.nw-step.active span.label { color: #2563eb; }
+.nw-step.done span.label { color: #059669; }
+.nw-line { flex: 1; max-width: 5rem; height: 2px; margin-top: 1.1rem; background: color-mix(in srgb, var(--line) 90%, transparent); }
+.nw-line.done { background: #10b981; }
+.nw-panel { border: 1px solid color-mix(in srgb, var(--line) 60%, transparent); border-radius: .75rem; background: color-mix(in srgb, var(--surface) 50%, transparent); box-shadow: 0 1px 2px rgb(2 6 23 / .05); padding: 1rem 1.25rem; display: flex; flex-direction: column; gap: 1rem; }
+.nw-panel h3 { font-size: .875rem; font-weight: 600; }
+.nw-panel .hint-line { font-size: .75rem; color: var(--text-soft); margin-top: -.75rem; }
+.nw-box { border: 1px solid color-mix(in srgb, var(--line) 60%, transparent); border-radius: .5rem; background: color-mix(in srgb, var(--rt-row-alt) 50%, transparent); padding: .8rem; display: flex; flex-direction: column; gap: .55rem; }
+.nw-field { display: flex; flex-direction: column; gap: .35rem; min-width: 0; }
+.nw-field label, .nw-label { font-size: .75rem; color: var(--text-soft); }
+.nw-field input, .nw-field select, .nw-field textarea {
+    font: inherit; font-size: .875rem; height: 2.5rem; padding: 0 .75rem; border-radius: .375rem;
+    border: 1px solid var(--line); background: var(--rt-row-alt); color: var(--text); width: 100%;
+}
+.nw-field textarea { height: auto; padding: .5rem .75rem; resize: vertical; }
+.nw-field input:focus, .nw-field select:focus, .nw-field textarea:focus { outline: 2px solid #0099db; outline-offset: 1px; }
+.nw-field .sub { font-size: .72rem; color: var(--text-soft); }
+.nw-grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; }
+.nw-grid4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: .6rem; }
+@media (max-width: 720px) { .nw-grid2, .nw-grid4 { grid-template-columns: 1fr 1fr; } }
+.nw-seg { display: flex; flex-wrap: wrap; gap: .4rem; }
+.nw-seg button { display: inline-flex; align-items: center; gap: .35rem; height: 2.25rem; padding: 0 .75rem; font: inherit; font-size: .78rem; font-weight: 600; border-radius: .4rem; border: 1px solid var(--line); background: var(--rt-row-alt); color: var(--text); cursor: pointer; }
+.nw-seg button svg { width: .9rem; height: .9rem; }
+.nw-seg button.on { background: #2563eb; border-color: #2563eb; color: #fff; }
+.nw-seg button.on.amber { background: #d97706; border-color: #d97706; }
+.nw-seg button:disabled { opacity: .45; cursor: not-allowed; }
+.nw-nav { display: flex; align-items: center; justify-content: space-between; gap: .5rem; }
+.nw-nav .spacer { flex: 1; }
+.nw-btn { display: inline-flex; align-items: center; gap: .3rem; height: 2.25rem; padding: 0 .85rem; font: inherit; font-size: .8rem; font-weight: 600; border-radius: .4rem; cursor: pointer; border: 1px solid transparent; }
+.nw-btn svg { width: .95rem; height: .95rem; }
+.nw-btn.primary { background: #23c495; color: #002b5c; }
+.nw-btn.ghost { background: transparent; color: var(--text-soft); }
+.nw-btn.create { background: #059669; color: #fff; min-width: 11.25rem; justify-content: center; }
+.nw-btn:disabled { opacity: .5; cursor: not-allowed; }
+.nw-btn.create.rt-gap { border: 1.5px dashed #065f46; }
+.nw-search { position: relative; }
+.nw-search svg { position: absolute; left: .7rem; top: .75rem; width: 1rem; height: 1rem; color: var(--text-soft); }
+.nw-search input { padding-left: 2.2rem; }
+.nw-dash { border: 1.5px dashed var(--line); border-radius: .5rem; padding: .9rem; font-size: .78rem; color: var(--text-soft); text-align: center; }
+.nw-results { display: flex; flex-direction: column; gap: .4rem; max-height: 16rem; overflow-y: auto; }
+.nw-result { display: flex; align-items: center; gap: .6rem; text-align: left; width: 100%; font: inherit; padding: .55rem .7rem; border-radius: .5rem; border: 1px solid var(--line); background: var(--surface); color: var(--text); cursor: pointer; }
+.nw-result:hover { border-color: #93c5fd; }
+.nw-result svg { width: 1rem; height: 1rem; color: var(--brand); flex: none; }
+.nw-result .name { font-size: .85rem; font-weight: 600; }
+.nw-result .meta { font-size: .72rem; color: var(--text-soft); display: flex; gap: .5rem; }
+.nw-result .meta code, .nw-picked code { font-family: ui-monospace, Menlo, monospace; }
+.nw-picked { display: flex; align-items: center; gap: .6rem; padding: .6rem .75rem; border-radius: .5rem; border: 1px solid #3b82f6; background: rgb(59 130 246 / .07); font-size: .85rem; }
+.nw-picked svg { width: 1rem; height: 1rem; color: #2563eb; flex: none; }
+.nw-picked .grow { flex: 1; min-width: 0; }
+.nw-map { height: 15rem; border-radius: .5rem; border: 1px solid var(--line); overflow: hidden; z-index: 0; }
+.nw-summary { border: 1px solid color-mix(in srgb, var(--line) 60%, transparent); border-radius: .5rem; background: color-mix(in srgb, var(--rt-row-alt) 30%, transparent); padding: .75rem; display: flex; flex-direction: column; gap: .4rem; font-size: .75rem; }
+.nw-summary div { display: flex; gap: .4rem; align-items: flex-start; }
+.nw-summary svg { width: .9rem; height: .9rem; color: #10b981; flex: none; margin-top: .05rem; }
+.nw-summary span.k { color: var(--text-soft); font-weight: 500; }
+.nw-checks { display: flex; flex-direction: column; gap: .45rem; font-size: .82rem; }
+.nw-checks label { display: flex; align-items: center; gap: .5rem; }
+.nw-checks input { accent-color: #2563eb; width: 1rem; height: 1rem; }
+.nw-checks .note { font-size: .72rem; color: var(--text-soft); margin-left: 1.5rem; }
+.nw-error { display: flex; gap: .5rem; align-items: center; padding: .6rem .8rem; border-radius: .5rem; background: rgb(239 68 68 / .08); border: 1px solid rgb(239 68 68 / .3); color: var(--rt-red); font-size: .8rem; }
+
+/* ── «Crear envío»: the admin's red ErrorBanner and a success card ── */
+.nw-banner { display: flex; gap: .55rem; align-items: flex-start; padding: .75rem .9rem; border-radius: .5rem;
+    background: rgb(239 68 68 / .08); border: 1px solid rgb(239 68 68 / .35); color: var(--rt-red); font-size: .85rem; }
+.nw-banner svg { width: 1rem; height: 1rem; flex: none; margin-top: .15rem; }
+.nw-banner .code { font-family: ui-monospace, Menlo, monospace; font-size: .74rem; font-weight: 700; }
+.nw-banner ul { margin: .35rem 0 0 1rem; padding: 0; }
+.nw-banner .rid { font-family: ui-monospace, monospace; font-size: .7rem; opacity: .8; margin-top: .35rem; }
+.nw-banner a { color: inherit; font-weight: 700; cursor: pointer; text-decoration: underline; }
+.nw-success { border: 1px solid rgb(16 185 129 / .4); background: rgb(16 185 129 / .07); border-radius: .75rem; padding: 1.1rem 1.2rem; display: flex; flex-direction: column; gap: .55rem; }
+.nw-success h3 { display: flex; align-items: center; gap: .45rem; font-size: 1rem; color: var(--rt-emerald); }
+.nw-success h3 svg { width: 1.1rem; height: 1.1rem; }
+.nw-success .tn { font-family: ui-monospace, Menlo, monospace; font-size: 1.35rem; font-weight: 700; letter-spacing: .02em; }
+.nw-success p { font-size: .84rem; }
+.nw-success .warn { color: var(--rt-amber); font-weight: 600; }
+.nw-success .actions { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .3rem; }
+.nw-readonly { height: 2.5rem; display: flex; align-items: center; padding: 0 .75rem; border-radius: .375rem; border: 1px dashed var(--line); color: var(--text-soft); font-size: .875rem; }
