@@ -2,13 +2,12 @@
 > to deliver. Your API key is issued by your courier (it appears in the courier's admin
 > under your merchant) and it sees **only your own shipments and customers**. The code is
 > the same signing client as the courier examples; what differs is the credential and the
-> built-in guide. Default port 4322 so it can run beside a courier viewer on 4321.
+> built-in guide. Default port 4326 so it can run beside the courier's Next.js viewer on 4325.
 
 # Next.js example
 
-Next.js 16 (App Router) + React 19 + TypeScript — the stack our own web
-panel runs on. Unlike the zero-dependency examples, this one shows the
-integration inside a real frontend framework.
+Next.js 16 (App Router) + React 19 + TypeScript. Unlike the zero-dependency
+examples, this one shows the integration inside a real frontend framework.
 
 ## Run it
 

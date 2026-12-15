@@ -4,9 +4,8 @@
 
 # Next.js example
 
-Next.js 16 (App Router) + React 19 + TypeScript — the stack our own web
-panel runs on. Unlike the zero-dependency examples, this one shows the
-integration inside a real frontend framework.
+Next.js 16 (App Router) + React 19 + TypeScript. Unlike the zero-dependency
+examples, this one shows the integration inside a real frontend framework.
 
 ## Run it
 
