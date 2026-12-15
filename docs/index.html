@@ -333,6 +333,7 @@
             <a href="#empresa" data-i18n="navCompany"></a>
             <a href="#ejemplos" data-i18n="navExamples"></a>
             <a href="#empezar" data-i18n="navStart"></a>
+            <a href="#organizacion" data-i18n="navOrg"></a>
             <a href="#llave" data-i18n="navKey"></a>
             <a href="#auth" data-i18n="navAuth"></a>
             <a href="#credenciales" data-i18n="navCred"></a>
@@ -514,6 +515,19 @@
                 <li data-i18n="keySafety4"></li>
             </ul>
         </div>
+    </section>
+
+    <section id="organizacion">
+        <span class="kicker" data-i18n="navOrg"></span>
+        <h2 data-i18n="orgTitle"></h2>
+        <p class="lead" data-i18n="orgLead"></p>
+        <ol class="steps">
+            <li><strong data-i18n="orgStep1Title"></strong> <span data-i18n-html="orgStep1Text"></span></li>
+            <li><strong data-i18n="orgStep2Title"></strong> <span data-i18n-html="orgStep2Text"></span></li>
+            <li><strong data-i18n="orgStep3Title"></strong> <span data-i18n-html="orgStep3Text"></span></li>
+            <li><strong data-i18n="orgStep4Title"></strong> <span data-i18n-html="orgStep4Text"></span></li>
+            <li><strong data-i18n="orgStep5Title"></strong> <span data-i18n-html="orgStep5Text"></span></li>
+        </ol>
     </section>
 
     <section id="llave">
@@ -1199,7 +1213,7 @@
                 <span class="method get">GET</span>
                 <code>/v1/categories</code>
                 <span class="ep-name" data-i18n="categoriesApiName"></span>
-                <span class="tag dev" data-i18n="tagDev"></span>
+                <span class="tag prod" data-i18n="tagProd"></span>
                 <span class="tag key" data-i18n="keyBoth"></span>
             </summary>
             <p data-i18n="categoriesApiDesc"></p>
@@ -1801,9 +1815,9 @@ const STRINGS = {
         feature5Title: "Gestión Multi-Sucursal", feature5Text: "Controla todas tus operaciones desde un solo lugar.",
         feature6Title: "Dashboard y Analíticas", feature6Text: "Métricas que importan, en tiempo real.",
         navStart: "Empezar",
-        startTitle: "Descarga, pega tu llave y corre",
+        startTitle: "Baja los ejemplos, genera tu llave y córrelos",
         step1Title: "Descarga los ejemplos.", step1Text: "Clona el repositorio o baja el ZIP desde GitHub (Code → Download ZIP).",
-        step2Title: "Consigue tu llave.", step2Text: "En tu panel de administración → Integraciones, crea una llave. El secreto se muestra una sola vez: guárdalo en un gestor de contraseñas en ese momento. <a href=\"#llave\">Paso a paso, con capturas.</a>",
+        step2Title: "Genera tu llave y cópiala.", step2Text: "En tu panel de administración → Integraciones, toca <b>Crear llave</b>. El secreto se muestra una sola vez: cópialo ahí mismo y guárdalo en un gestor de contraseñas. No hay nada que descargar. <a href=\"#llave\">Paso a paso, con capturas.</a>",
         step3Title: "Configura tus credenciales.", step3Text: "Entra a la carpeta de tu lenguaje (node, python, php, dotnet o nextjs) y copia .env.example a .env; ahí pegas tu key id y tu secreto. Ese archivo se queda en tu máquina — está excluido de git.",
         step4Title: "Corre el visor.", step4Text: "Cada ejemplo levanta un servidor local que firma por ti y sirve la interfaz:",
         thCommand: "Comando", thOpens: "Se abre en",
@@ -1814,7 +1828,7 @@ const STRINGS = {
         keySafety4: "¿Se filtró o la perdiste? Rótala de inmediato en Integraciones: el secreto viejo deja de funcionar al instante.",
         copyBtn: "Copiar", copiedBtn: "✓ Copiado",
         examplesTitle: "Un ejemplo en tu lenguaje",
-        examplesLead: "Cada carpeta trae todo lo suyo: el cliente que firma con HMAC (para copiarlo a tu proyecto tal cual), un visor web que firma en el servidor, con las pantallas del panel (rastreo, destinatarios, rutas para el courier, nuevo envío y una guía de errores), y unos scripts de terminal para comprobar tu llave. Descarga, pega tu llave en el .env y listo.",
+        examplesLead: "Cada carpeta trae todo lo suyo: el cliente que firma con HMAC (para copiarlo a tu proyecto tal cual), un visor web que firma en el servidor, con las pantallas del panel (rastreo, destinatarios, rutas para el courier, nuevo envío y una guía de errores), y unos scripts de terminal para comprobar tu llave. Pega en el .env la llave que generaste y listo.",
         zeroDeps: "cero dependencias", stdlibOnly: "solo librería estándar",
         stackNode: "Servidor http nativo y fetch integrado. El cliente firma con el módulo crypto de Node.",
         stackPython: "urllib y hmac de la librería estándar — sin pip install. Visor sobre http.server.",
@@ -1845,8 +1859,21 @@ const STRINGS = {
         keyStep4Title: "Configura tu sistema.",
         keyStep4Text: "En el <code>.env</code>, <code>TP_KEY_ID</code> lleva el identificador y <code>TP_SIGNING_SECRET</code> el secreto; <code>TP_BASE_URL</code> ya viene lista en el <code>.env.example</code>. Si el secreto se filtra, el propietario toca <b>Rotar</b> en la llave: sale un secreto nuevo y el anterior deja de servir en ese momento.",
         keyMerchantTitle: "Si un comercio conecta su propio sistema",
-        keyMerchantText: "Créale su llave en <b>Integraciones → Llaves de comercios</b>, con <b>Crear llave</b> en la fila del comercio. No pide sucursal: esa llave solo ve los envíos y destinatarios de ese comercio. El comercio tiene que estar registrado antes en la pestaña <b>Comercios</b>.",
+        keyMerchantText: "Solo aplica si trabajas con comercios: tiendas o negocios que te pagan por entregar sus pedidos. Créale su llave en <b>Integraciones → Llaves de comercios</b>, con <b>Crear llave</b> en la fila del comercio. No pide sucursal: esa llave solo ve los envíos y destinatarios de ese comercio. El comercio tiene que estar registrado antes en la pestaña <b>Comercios</b>.",
         keyShotsNote: "Las capturas usan datos de muestra.",
+        navOrg: "Tu organización",
+        orgTitle: "Prepara tu organización en el panel",
+        orgLead: "Se hace una vez, como propietario, en Configuración del panel de administración. Con las sucursales y las llaves ya puedes llamar al API; lo demás les da a los ejemplos algo que mostrar.",
+        orgStep1Title: "Las sucursales.",
+        orgStep1Text: "En <b>Configuración → Sucursales</b>, <b>Nueva Sucursal</b>, con su ubicación en el mapa: ahí vuelve una ruta de ida y vuelta. <a href=\"#llave\">Paso a paso, con capturas.</a>",
+        orgStep2Title: "Los conductores.",
+        orgStep2Text: "En <b>Configuración → Usuarios</b>, <b>Agregar usuario</b> con el rol <b>Conductor</b>: nombre, correo, teléfono, tipo de vehículo y sucursal. A cada uno le llega un correo de invitación para entrar a la app del conductor, porque una ruta solo se inicia, se pausa o se cierra desde el teléfono.",
+        orgStep3Title: "El comercio, si trabajas con comercios.",
+        orgStep3Text: "Un comercio es una tienda o negocio que te paga por entregar sus pedidos y que puede conectar su propio sistema al API, con una llave propia. Se crea en <b>Configuración → Comercios</b>, con <b>Nuevo comercio</b> y su dirección de recolección. Si tu operación no tiene comercios, sáltate este paso: los ejemplos del courier no lo necesitan.",
+        orgStep4Title: "Las llaves.",
+        orgStep4Text: "En <b>Configuración → Integraciones</b>: una llave de una de tus sucursales para el visor del courier y, si tienes comercios, otra en <b>Llaves de comercios</b> para el visor del comercio. <a href=\"#llave\">Cómo crearlas.</a>",
+        orgStep5Title: "Las rutas.",
+        orgStep5Text: "Ármalas en el panel y que cada conductor inicie la suya en su teléfono: la pantalla de rutas de los ejemplos muestra lo que el API ve de ellas.",
         keyImgBranch: "Formulario Nueva Sucursal con el nombre Norte y el slug norte",
         keyImgKey: "Formulario Crear llave de API con nombre, permisos y sucursal",
         keyImgSecret: "Ventana Tu nueva llave de API con el secreto oculto y el botón Copiar",
@@ -1940,9 +1967,9 @@ const STRINGS = {
         feature5Title: "Multi-Branch Management", feature5Text: "Control all operations from one place.",
         feature6Title: "Dashboard & Analytics", feature6Text: "Metrics that matter, in real-time.",
         navStart: "Get started",
-        startTitle: "Download, paste your key, run",
+        startTitle: "Get the examples, generate your key, run them",
         step1Title: "Download the examples.", step1Text: "Clone the repository or grab the ZIP from GitHub (Code → Download ZIP).",
-        step2Title: "Get your key.", step2Text: "In your admin panel → Integrations, create a key. The secret is shown only once: store it in a password manager right then. <a href=\"#llave\">Step by step, with screenshots.</a>",
+        step2Title: "Generate your key and copy it.", step2Text: "In your admin panel → Integrations, click <b>Create key</b>. The secret is shown only once: copy it right there and store it in a password manager. There is nothing to download. <a href=\"#llave\">Step by step, with screenshots.</a>",
         step3Title: "Configure your credentials.", step3Text: "Enter your language's folder (node, python, php, dotnet or nextjs) and copy .env.example to .env; paste your key id and secret there. That file stays on your machine — it's excluded from git.",
         step4Title: "Run the viewer.", step4Text: "Each example starts a local server that signs for you and serves the UI:",
         thCommand: "Command", thOpens: "Opens at",
@@ -1953,7 +1980,7 @@ const STRINGS = {
         keySafety4: "Leaked or lost it? Rotate it immediately in Integrations: the old secret stops working instantly.",
         copyBtn: "Copy", copiedBtn: "✓ Copied",
         examplesTitle: "An example in your language",
-        examplesLead: "Each folder is self-contained: an HMAC signing client ready to copy into your project, a web viewer with server-side signing and the panel's screens (tracking, customers, routes for the courier, new shipment and an error guide), and terminal scripts to check your key. Download, paste your key into .env, run.",
+        examplesLead: "Each folder is self-contained: an HMAC signing client ready to copy into your project, a web viewer with server-side signing and the panel's screens (tracking, customers, routes for the courier, new shipment and an error guide), and terminal scripts to check your key. Paste the key you generated into .env, run.",
         zeroDeps: "zero dependencies", stdlibOnly: "standard library only",
         stackNode: "Native http server and built-in fetch. The client signs with Node's crypto module.",
         stackPython: "urllib and hmac from the standard library — no pip install. Viewer on http.server.",
@@ -1984,8 +2011,21 @@ const STRINGS = {
         keyStep4Title: "Set up your system.",
         keyStep4Text: "In your <code>.env</code>, <code>TP_KEY_ID</code> takes the identifier and <code>TP_SIGNING_SECRET</code> the secret; <code>TP_BASE_URL</code> is already set in <code>.env.example</code>. If the secret leaks, the owner clicks <b>Rotate</b> on the key: a new secret comes out and the old one stops working right away.",
         keyMerchantTitle: "If a merchant connects its own system",
-        keyMerchantText: "Create its key under <b>Integrations → Merchant keys</b>, with <b>Create key</b> on the merchant's row. It doesn't ask for a branch: that key only sees that merchant's shipments and customers. The merchant must already be registered in the <b>Merchants</b> tab.",
+        keyMerchantText: "Only if you work with merchants: shops or businesses that pay you to deliver their orders. Create its key under <b>Integrations → Merchant keys</b>, with <b>Create key</b> on the merchant's row. It doesn't ask for a branch: that key only sees that merchant's shipments and customers. The merchant must already be registered in the <b>Merchants</b> tab.",
         keyShotsNote: "Screenshots use sample data.",
+        navOrg: "Your organization",
+        orgTitle: "Set up your organization in the panel",
+        orgLead: "You do this once, as the owner, under Settings in the admin panel. With the branches and the keys you can already call the API; the rest gives the examples something to show.",
+        orgStep1Title: "The branches.",
+        orgStep1Text: "In <b>Settings → Branches</b>, <b>New Branch</b>, with its location on the map: a round trip returns there. <a href=\"#llave\">Step by step, with screenshots.</a>",
+        orgStep2Title: "The drivers.",
+        orgStep2Text: "In <b>Settings → Users</b>, <b>Add user</b> with the <b>Driver</b> role: name, email, phone, vehicle type and branch. Each one gets an invitation email to sign in to the driver app, because a route only starts, pauses or closes from the phone.",
+        orgStep3Title: "The merchant, if you work with merchants.",
+        orgStep3Text: "A merchant is a shop or business that pays you to deliver its orders, and that can connect its own system to the API with a key of its own. Create it in <b>Settings → Merchants</b>, with <b>New merchant</b> and its pickup address. If your operation has no merchants, skip this step: the courier examples do not need one.",
+        orgStep4Title: "The keys.",
+        orgStep4Text: "In <b>Settings → Integrations</b>: a key for one of your branches for the courier viewer and, if you have merchants, one under <b>Merchant keys</b> for the merchant viewer. <a href=\"#llave\">How to create them.</a>",
+        orgStep5Title: "The routes.",
+        orgStep5Text: "Build them in the panel and have each driver start theirs on the phone: the examples' routes screen shows what the API sees of them.",
         keyImgBranch: "New Branch form with the name North and the slug north",
         keyImgKey: "Create API key form with name, scopes and branch",
         keyImgSecret: "Your new API key window with the hidden secret and the Copy button",
@@ -2079,9 +2119,9 @@ const STRINGS = {
         feature5Title: "Gestão Multi-Filial", feature5Text: "Controle todas as operações de um só lugar.",
         feature6Title: "Dashboard e Análises", feature6Text: "Métricas que importam, em tempo real.",
         navStart: "Começar",
-        startTitle: "Baixe, cole sua chave e execute",
+        startTitle: "Baixe os exemplos, gere sua chave e execute",
         step1Title: "Baixe os exemplos.", step1Text: "Clone o repositório ou baixe o ZIP no GitHub (Code → Download ZIP).",
-        step2Title: "Obtenha sua chave.", step2Text: "No painel de administração → Integrações, crie uma chave. O segredo aparece uma única vez: guarde-o em um gerenciador de senhas na hora. <a href=\"#llave\">Passo a passo, com capturas.</a>",
+        step2Title: "Gere sua chave e copie-a.", step2Text: "No painel de administração → Integrações, clique em <b>Criar chave</b>. O segredo aparece uma única vez: copie-o na hora e guarde-o em um gerenciador de senhas. Não há nada para baixar. <a href=\"#llave\">Passo a passo, com capturas.</a>",
         step3Title: "Configure suas credenciais.", step3Text: "Entre na pasta da sua linguagem (node, python, php, dotnet ou nextjs) e copie .env.example para .env; cole ali seu key id e seu segredo. Esse arquivo fica na sua máquina — está excluído do git.",
         step4Title: "Execute o visualizador.", step4Text: "Cada exemplo sobe um servidor local que assina por você e serve a interface:",
         thCommand: "Comando", thOpens: "Abre em",
@@ -2092,7 +2132,7 @@ const STRINGS = {
         keySafety4: "Vazou ou perdeu? Rotacione imediatamente em Integrações: o segredo antigo para de funcionar na hora.",
         copyBtn: "Copiar", copiedBtn: "✓ Copiado",
         examplesTitle: "Um exemplo na sua linguagem",
-        examplesLead: "Cada pasta traz tudo o que precisa: o cliente que assina com HMAC (para copiar ao seu projeto como está), um visualizador web que assina no servidor, com as telas do painel (rastreamento, destinatários, rotas para o courier, nova remessa e um guia de erros), e scripts de terminal para verificar sua chave. Baixe, cole sua chave no .env e pronto.",
+        examplesLead: "Cada pasta traz tudo o que precisa: o cliente que assina com HMAC (para copiar ao seu projeto como está), um visualizador web que assina no servidor, com as telas do painel (rastreamento, destinatários, rotas para o courier, nova remessa e um guia de erros), e scripts de terminal para verificar sua chave. Cole no .env a chave que você gerou e pronto.",
         zeroDeps: "zero dependências", stdlibOnly: "somente biblioteca padrão",
         stackNode: "Servidor http nativo e fetch integrado. O cliente assina com o módulo crypto do Node.",
         stackPython: "urllib e hmac da biblioteca padrão — sem pip install. Visualizador sobre http.server.",
@@ -2123,8 +2163,21 @@ const STRINGS = {
         keyStep4Title: "Configure seu sistema.",
         keyStep4Text: "No <code>.env</code>, <code>TP_KEY_ID</code> recebe o identificador e <code>TP_SIGNING_SECRET</code> o segredo; <code>TP_BASE_URL</code> já vem pronta no <code>.env.example</code>. Se o segredo vazar, o proprietário clica em <b>Rotacionar</b> na chave: sai um segredo novo e o anterior deixa de funcionar na hora.",
         keyMerchantTitle: "Se um comércio conecta o próprio sistema",
-        keyMerchantText: "Crie a chave dele em <b>Integrações → Chaves de comércios</b>, com <b>Criar chave</b> na linha do comércio. Não pede filial: essa chave só vê os envios e destinatários desse comércio. O comércio precisa estar cadastrado antes na aba <b>Comércios</b>.",
+        keyMerchantText: "Só se aplica se você trabalha com comércios: lojas ou negócios que pagam você para entregar os pedidos deles. Crie a chave dele em <b>Integrações → Chaves de comércios</b>, com <b>Criar chave</b> na linha do comércio. Não pede filial: essa chave só vê os envios e destinatários desse comércio. O comércio precisa estar cadastrado antes na aba <b>Comércios</b>.",
         keyShotsNote: "As capturas usam dados de exemplo.",
+        navOrg: "Sua organização",
+        orgTitle: "Prepare sua organização no painel",
+        orgLead: "Isso se faz uma vez, como proprietário, em Configurações do painel de administração. Com as filiais e as chaves você já pode chamar a API; o resto dá aos exemplos algo para mostrar.",
+        orgStep1Title: "As filiais.",
+        orgStep1Text: "Em <b>Configurações → Filiais</b>, <b>Nova Filial</b>, com a localização no mapa: é para lá que volta uma rota de ida e volta. <a href=\"#llave\">Passo a passo, com capturas.</a>",
+        orgStep2Title: "Os motoristas.",
+        orgStep2Text: "Em <b>Configurações → Usuários</b>, <b>Adicionar usuário</b> com a função <b>Motorista</b>: nome, e-mail, telefone, tipo de veículo e filial. Cada um recebe um e-mail de convite para entrar no app do motorista, porque uma rota só se inicia, pausa ou fecha pelo celular.",
+        orgStep3Title: "O comércio, se você trabalha com comércios.",
+        orgStep3Text: "Um comércio é uma loja ou negócio que paga você para entregar os pedidos dele e que pode conectar o próprio sistema à API, com uma chave própria. Ele é criado em <b>Configurações → Comércios</b>, com <b>Novo comércio</b> e o endereço de coleta. Se a sua operação não tem comércios, pule este passo: os exemplos do courier não precisam dele.",
+        orgStep4Title: "As chaves.",
+        orgStep4Text: "Em <b>Configurações → Integrações</b>: uma chave de uma das suas filiais para o visor do courier e, se você tem comércios, outra em <b>Chaves de comércios</b> para o visor do comércio. <a href=\"#llave\">Como criá-las.</a>",
+        orgStep5Title: "As rotas.",
+        orgStep5Text: "Monte-as no painel e peça a cada motorista que inicie a sua no celular: a tela de rotas dos exemplos mostra o que a API vê delas.",
         keyImgBranch: "Formulário Nova Filial com o nome Norte e o slug norte",
         keyImgKey: "Formulário Criar chave de API com nome, permissões e filial",
         keyImgSecret: "Janela Sua nova chave de API com o segredo oculto e o botão Copiar",
@@ -2381,7 +2434,7 @@ const EP_STRINGS = {
         "tagProd": "en producción",
         "tagDev": "próximamente",
         "moreTitle": "Los demás endpoints",
-        "moreLead": "Todos están en producción salvo GET /v1/categories, que llega pronto."
+        "moreLead": "Todos están en producción."
     },
     "en": {
         "customersApiName": "Customers",
@@ -2558,7 +2611,7 @@ const EP_STRINGS = {
         "tagProd": "in production",
         "tagDev": "coming soon",
         "moreTitle": "The other endpoints",
-        "moreLead": "All of them are in production except GET /v1/categories, which is coming soon."
+        "moreLead": "All of them are in production."
     },
     "pt": {
         "customersApiName": "Destinatários",
@@ -2735,7 +2788,7 @@ const EP_STRINGS = {
         "tagProd": "em produção",
         "tagDev": "em breve",
         "moreTitle": "Os demais endpoints",
-        "moreLead": "Todos estão em produção, exceto GET /v1/categories, que chega em breve."
+        "moreLead": "Todos estão em produção."
     }
 };
 for (const code of Object.keys(EP_STRINGS)) STRINGS[code] = { ...EP_STRINGS[code], ...STRINGS[code] };
