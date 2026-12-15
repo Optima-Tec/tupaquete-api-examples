@@ -169,6 +169,19 @@
     }
     .warn-box ul { margin: .6rem 0 0; padding-left: 1.15rem; display: grid; gap: .4rem; }
     .warn-box li { font-size: .86rem; color: var(--text-soft); }
+    .shot {
+        margin: .75rem 0 0; max-width: 430px;
+        border: 1px solid var(--line); border-radius: .75rem;
+        overflow: hidden; box-shadow: var(--shadow); background: #fff;
+    }
+    .shot.wide { max-width: 600px; }
+    .shot img { display: block; width: 100%; height: auto; }
+    .key-note {
+        margin-top: .7rem; max-width: 700px; font-size: .84rem; color: var(--text-soft);
+        border-left: 3px solid var(--warning); padding: .15rem 0 .15rem .75rem;
+    }
+    .sub-title { font-size: 1.05rem; font-weight: 700; margin-top: 2.2rem; }
+    .shot-caption { margin-top: 1.2rem; font-size: .78rem; color: var(--text-soft); }
     .os-tabs { display: flex; gap: .35rem; margin-top: .55rem; }
     .os-tab {
         font: inherit; font-size: .72rem; font-weight: 600;
@@ -320,6 +333,7 @@
             <a href="#empresa" data-i18n="navCompany"></a>
             <a href="#ejemplos" data-i18n="navExamples"></a>
             <a href="#empezar" data-i18n="navStart"></a>
+            <a href="#llave" data-i18n="navKey"></a>
             <a href="#auth" data-i18n="navAuth"></a>
             <a href="#credenciales" data-i18n="navCred"></a>
             <a href="#apis" data-i18n="navApis"></a>
@@ -451,7 +465,7 @@
                 </div>
             </li>
             <li>
-                <strong data-i18n="step2Title"></strong> <span data-i18n="step2Text"></span>
+                <strong data-i18n="step2Title"></strong> <span data-i18n-html="step2Text"></span>
             </li>
             <li>
                 <strong data-i18n="step3Title"></strong> <span data-i18n="step3Text"></span>
@@ -500,6 +514,34 @@
                 <li data-i18n="keySafety4"></li>
             </ul>
         </div>
+    </section>
+
+    <section id="llave">
+        <span class="kicker" data-i18n="navKey"></span>
+        <h2 data-i18n="keyTitle"></h2>
+        <p class="lead" data-i18n="keyLead"></p>
+        <ol class="steps">
+            <li>
+                <strong data-i18n="keyStep1Title"></strong> <span data-i18n-html="keyStep1Text"></span>
+                <figure class="shot wide"><img src="img/es-branch.webp" data-i18n-img="branch" data-i18n-alt="keyImgBranch" width="683" height="373" loading="lazy" decoding="async" alt=""></figure>
+                <p class="key-note" data-i18n="keyStep1Note"></p>
+            </li>
+            <li>
+                <strong data-i18n="keyStep2Title"></strong> <span data-i18n-html="keyStep2Text"></span>
+                <figure class="shot"><img src="img/es-key.webp" data-i18n-img="key" data-i18n-alt="keyImgKey" width="512" height="449" loading="lazy" decoding="async" alt=""></figure>
+            </li>
+            <li>
+                <strong data-i18n="keyStep3Title"></strong> <span data-i18n-html="keyStep3Text"></span>
+                <figure class="shot"><img src="img/es-secret.webp" data-i18n-img="secret" data-i18n-alt="keyImgSecret" width="512" height="252" loading="lazy" decoding="async" alt=""></figure>
+            </li>
+            <li>
+                <strong data-i18n="keyStep4Title"></strong> <span data-i18n-html="keyStep4Text"></span>
+            </li>
+        </ol>
+        <h3 class="sub-title" data-i18n="keyMerchantTitle"></h3>
+        <p class="lead" data-i18n-html="keyMerchantText"></p>
+        <figure class="shot"><img src="img/es-merchant.webp" data-i18n-img="merchant" data-i18n-alt="keyImgMerchant" width="512" height="445" loading="lazy" decoding="async" alt=""></figure>
+        <p class="shot-caption" data-i18n="keyShotsNote"></p>
     </section>
 
     <section id="auth">
@@ -1761,7 +1803,7 @@ const STRINGS = {
         navStart: "Empezar",
         startTitle: "Descarga, pega tu llave y corre",
         step1Title: "Descarga los ejemplos.", step1Text: "Clona el repositorio o baja el ZIP desde GitHub (Code → Download ZIP).",
-        step2Title: "Consigue tu llave.", step2Text: "En tu panel de administración → Integraciones, crea una llave. El secreto se muestra una sola vez: guárdalo en un gestor de contraseñas en ese momento.",
+        step2Title: "Consigue tu llave.", step2Text: "En tu panel de administración → Integraciones, crea una llave. El secreto se muestra una sola vez: guárdalo en un gestor de contraseñas en ese momento. <a href=\"#llave\">Paso a paso, con capturas.</a>",
         step3Title: "Configura tus credenciales.", step3Text: "Entra a la carpeta de tu lenguaje (node, python, php, dotnet o nextjs) y copia .env.example a .env; ahí pegas tu key id y tu secreto. Ese archivo se queda en tu máquina — está excluido de git.",
         step4Title: "Corre el visor.", step4Text: "Cada ejemplo levanta un servidor local que firma por ti y sirve la interfaz:",
         thCommand: "Comando", thOpens: "Se abre en",
@@ -1790,6 +1832,25 @@ const STRINGS = {
         hdrKeyId: "Tu key id (tpk_…), del panel de administración → Integraciones.",
         hdrTimestamp: "Epoch Unix en milisegundos. Si se sale de la ventana de ±5 minutos, el API rechaza la petición — mantén el reloj sincronizado (NTP).",
         hdrSignature: "HMAC-SHA256 del string de firma, en hexadecimal.",
+        navKey: "Tu llave",
+        keyTitle: "Crea tu sucursal y tu llave",
+        keyLead: "Antes de llamar al API necesitas dos cosas del panel de administración: una sucursal y una llave de API. Las dos están en Configuración. Si ahí no ves la pestaña Integraciones, pídele a Optima que active el API para tu organización.",
+        keyStep1Title: "Crea la sucursal.",
+        keyStep1Text: "En <b>Configuración → Sucursales</b>, toca <b>Nueva Sucursal</b>, escribe el nombre, revisa país y zona horaria, marca la ubicación en el mapa y toca <b>Guardar Sucursal</b>. Solo el propietario de la organización ve esta pestaña. Si ya tienes la sucursal, sáltate este paso.",
+        keyStep1Note: "Una sucursal no se borra, solo se desactiva, y el slug que sale del nombre no se puede cambiar. Elige bien el nombre antes de guardar.",
+        keyStep2Title: "Crea la llave.",
+        keyStep2Text: "En <b>Configuración → Integraciones</b>, toca <b>Crear llave</b>. Ponle un nombre que diga qué sistema la va a usar, marca los permisos que necesitas y elige la sucursal: la llave trabaja con esa sucursal. La puede crear el propietario o un administrador.",
+        keyStep3Title: "Copia el secreto.",
+        keyStep3Text: "Se muestra una sola vez: cópialo con <b>Copiar</b> antes de tocar <b>Listo</b>. El <b>Identificador</b> (<code>tpk_live_…</code>) queda visible en la lista y lo puedes copiar cuando quieras.",
+        keyStep4Title: "Configura tu sistema.",
+        keyStep4Text: "En el <code>.env</code>, <code>TP_KEY_ID</code> lleva el identificador y <code>TP_SIGNING_SECRET</code> el secreto; <code>TP_BASE_URL</code> ya viene lista en el <code>.env.example</code>. Si el secreto se filtra, el propietario toca <b>Rotar</b> en la llave: sale un secreto nuevo y el anterior deja de servir en ese momento.",
+        keyMerchantTitle: "Si un comercio conecta su propio sistema",
+        keyMerchantText: "Créale su llave en <b>Integraciones → Llaves de comercios</b>, con <b>Crear llave</b> en la fila del comercio. No pide sucursal: esa llave solo ve los envíos y destinatarios de ese comercio. El comercio tiene que estar registrado antes en la pestaña <b>Comercios</b>.",
+        keyShotsNote: "Las capturas usan datos de muestra.",
+        keyImgBranch: "Formulario Nueva Sucursal con el nombre Norte y el slug norte",
+        keyImgKey: "Formulario Crear llave de API con nombre, permisos y sucursal",
+        keyImgSecret: "Ventana Tu nueva llave de API con el secreto oculto y el botón Copiar",
+        keyImgMerchant: "Formulario Crear llave de API para el comercio Zapatería La Esquina",
         navCred: "Credenciales",
         credTitle: "Credenciales y permisos",
         credLead: "El courier emite las llaves desde su panel de administración (Integraciones). Hay dos clases, y la diferencia es qué puede ver cada una:",
@@ -1881,7 +1942,7 @@ const STRINGS = {
         navStart: "Get started",
         startTitle: "Download, paste your key, run",
         step1Title: "Download the examples.", step1Text: "Clone the repository or grab the ZIP from GitHub (Code → Download ZIP).",
-        step2Title: "Get your key.", step2Text: "In your admin panel → Integrations, create a key. The secret is shown only once: store it in a password manager right then.",
+        step2Title: "Get your key.", step2Text: "In your admin panel → Integrations, create a key. The secret is shown only once: store it in a password manager right then. <a href=\"#llave\">Step by step, with screenshots.</a>",
         step3Title: "Configure your credentials.", step3Text: "Enter your language's folder (node, python, php, dotnet or nextjs) and copy .env.example to .env; paste your key id and secret there. That file stays on your machine — it's excluded from git.",
         step4Title: "Run the viewer.", step4Text: "Each example starts a local server that signs for you and serves the UI:",
         thCommand: "Command", thOpens: "Opens at",
@@ -1910,6 +1971,25 @@ const STRINGS = {
         hdrKeyId: "Your key id (tpk_…), from the admin panel → Integrations.",
         hdrTimestamp: "Unix epoch in milliseconds. Rejected outside a ±5 minute window — keep your clock NTP-synced.",
         hdrSignature: "Hex HMAC-SHA256 of the signing string.",
+        navKey: "Your key",
+        keyTitle: "Create your branch and your key",
+        keyLead: "Before calling the API you need two things from the admin panel: a branch and an API key. Both live under Settings. If you don't see the Integrations tab there, ask Optima to turn on the API for your organization.",
+        keyStep1Title: "Create the branch.",
+        keyStep1Text: "In <b>Settings → Branches</b>, click <b>New Branch</b>, type the name, check the country and timezone, set the location on the map and click <b>Save Branch</b>. Only the organization's owner sees this tab. If you already have the branch, skip this step.",
+        keyStep1Note: "A branch can't be deleted, only deactivated, and the slug made from its name can't be changed. Pick the name carefully before saving.",
+        keyStep2Title: "Create the key.",
+        keyStep2Text: "In <b>Settings → Integrations</b>, click <b>Create key</b>. Give it a name that says which system will use it, tick the scopes you need and pick the branch: the key works with that branch. The owner or an admin can create it.",
+        keyStep3Title: "Copy the secret.",
+        keyStep3Text: "It's shown only once: copy it with <b>Copy</b> before you click <b>Done</b>. The <b>Identifier</b> (<code>tpk_live_…</code>) stays in the list and you can copy it any time.",
+        keyStep4Title: "Set up your system.",
+        keyStep4Text: "In your <code>.env</code>, <code>TP_KEY_ID</code> takes the identifier and <code>TP_SIGNING_SECRET</code> the secret; <code>TP_BASE_URL</code> is already set in <code>.env.example</code>. If the secret leaks, the owner clicks <b>Rotate</b> on the key: a new secret comes out and the old one stops working right away.",
+        keyMerchantTitle: "If a merchant connects its own system",
+        keyMerchantText: "Create its key under <b>Integrations → Merchant keys</b>, with <b>Create key</b> on the merchant's row. It doesn't ask for a branch: that key only sees that merchant's shipments and customers. The merchant must already be registered in the <b>Merchants</b> tab.",
+        keyShotsNote: "Screenshots use sample data.",
+        keyImgBranch: "New Branch form with the name North and the slug north",
+        keyImgKey: "Create API key form with name, scopes and branch",
+        keyImgSecret: "Your new API key window with the hidden secret and the Copy button",
+        keyImgMerchant: "Create API key form for the merchant Zapatería La Esquina",
         navCred: "Credentials",
         credTitle: "Credentials and permissions",
         credLead: "The courier issues keys from its admin panel (Integrations). There are two kinds, and the difference is what each one may see:",
@@ -2001,7 +2081,7 @@ const STRINGS = {
         navStart: "Começar",
         startTitle: "Baixe, cole sua chave e execute",
         step1Title: "Baixe os exemplos.", step1Text: "Clone o repositório ou baixe o ZIP no GitHub (Code → Download ZIP).",
-        step2Title: "Obtenha sua chave.", step2Text: "No painel de administração → Integrações, crie uma chave. O segredo aparece uma única vez: guarde-o em um gerenciador de senhas na hora.",
+        step2Title: "Obtenha sua chave.", step2Text: "No painel de administração → Integrações, crie uma chave. O segredo aparece uma única vez: guarde-o em um gerenciador de senhas na hora. <a href=\"#llave\">Passo a passo, com capturas.</a>",
         step3Title: "Configure suas credenciais.", step3Text: "Entre na pasta da sua linguagem (node, python, php, dotnet ou nextjs) e copie .env.example para .env; cole ali seu key id e seu segredo. Esse arquivo fica na sua máquina — está excluído do git.",
         step4Title: "Execute o visualizador.", step4Text: "Cada exemplo sobe um servidor local que assina por você e serve a interface:",
         thCommand: "Comando", thOpens: "Abre em",
@@ -2030,6 +2110,25 @@ const STRINGS = {
         hdrKeyId: "Seu key id (tpk_…), do painel de administração → Integrações.",
         hdrTimestamp: "Epoch Unix em milissegundos. Fora da janela de ±5 minutos, a API rejeita a requisição — mantenha o relógio sincronizado (NTP).",
         hdrSignature: "HMAC-SHA256 do string de assinatura, em hexadecimal.",
+        navKey: "Sua chave",
+        keyTitle: "Crie sua filial e sua chave",
+        keyLead: "Antes de chamar a API você precisa de duas coisas do painel de administração: uma filial e uma chave de API. As duas ficam em Configurações. Se você não vê a aba Integrações ali, peça à Optima para ativar a API na sua organização.",
+        keyStep1Title: "Crie a filial.",
+        keyStep1Text: "Em <b>Configurações → Filiais</b>, clique em <b>Nova Filial</b>, digite o nome, confira o país e o fuso horário, marque a localização no mapa e clique em <b>Salvar Filial</b>. Só o proprietário da organização vê essa aba. Se você já tem a filial, pule este passo.",
+        keyStep1Note: "Uma filial não pode ser excluída, só desativada, e o slug gerado a partir do nome não muda. Escolha bem o nome antes de salvar.",
+        keyStep2Title: "Crie a chave.",
+        keyStep2Text: "Em <b>Configurações → Integrações</b>, clique em <b>Criar chave</b>. Dê um nome que diga qual sistema vai usá-la, marque as permissões de que precisa e escolha a filial: a chave trabalha com essa filial. O proprietário ou um administrador pode criá-la.",
+        keyStep3Title: "Copie o segredo.",
+        keyStep3Text: "Ele aparece uma única vez: copie com <b>Copiar</b> antes de clicar em <b>Concluído</b>. O <b>Identificador</b> (<code>tpk_live_…</code>) fica na lista e pode ser copiado quando quiser.",
+        keyStep4Title: "Configure seu sistema.",
+        keyStep4Text: "No <code>.env</code>, <code>TP_KEY_ID</code> recebe o identificador e <code>TP_SIGNING_SECRET</code> o segredo; <code>TP_BASE_URL</code> já vem pronta no <code>.env.example</code>. Se o segredo vazar, o proprietário clica em <b>Rotacionar</b> na chave: sai um segredo novo e o anterior deixa de funcionar na hora.",
+        keyMerchantTitle: "Se um comércio conecta o próprio sistema",
+        keyMerchantText: "Crie a chave dele em <b>Integrações → Chaves de comércios</b>, com <b>Criar chave</b> na linha do comércio. Não pede filial: essa chave só vê os envios e destinatários desse comércio. O comércio precisa estar cadastrado antes na aba <b>Comércios</b>.",
+        keyShotsNote: "As capturas usam dados de exemplo.",
+        keyImgBranch: "Formulário Nova Filial com o nome Norte e o slug norte",
+        keyImgKey: "Formulário Criar chave de API com nome, permissões e filial",
+        keyImgSecret: "Janela Sua nova chave de API com o segredo oculto e o botão Copiar",
+        keyImgMerchant: "Formulário Criar chave de API para o comércio Zapatería La Esquina",
         navCred: "Credenciais",
         credTitle: "Credenciais e permissões",
         credLead: "O courier emite as chaves no seu painel de administração (Integrações). Há dois tipos, e a diferença é o que cada uma pode ver:",
@@ -2657,6 +2756,10 @@ function render() {
     for (const el of document.querySelectorAll("[data-i18n-html]")) {
         const value = t[el.dataset.i18nHtml];
         if (value !== undefined) el.innerHTML = value;
+    }
+    for (const img of document.querySelectorAll("img[data-i18n-img]")) {
+        img.src = `img/${lang}-${img.dataset.i18nImg}.webp`;
+        img.alt = t[img.dataset.i18nAlt] ?? "";
     }
     for (const code of ["es", "en", "pt"]) {
         document.getElementById(`lang-${code}`).classList.toggle("active", lang === code);
