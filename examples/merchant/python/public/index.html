@@ -3838,7 +3838,7 @@ const DEMO_CUSTOMERS = [
     },
 ];
 
-const dir = { rows: [], cursor: null, hasMore: false, loading: false, loaded: false, error: null, tooShort: false, selectedId: null, detail: null, detailLoading: false, detailError: null, sameNumber: [], pickerOpen: false, previewId: null, isDemo: false, canCreate: false, canAddAddress: false, canUpdateAddress: false, creating: false, flash: null, showInactive: false, editing: false, changing: null, changeError: null };
+const dir = { rows: [], cursor: null, hasMore: false, loading: false, loaded: false, error: null, tooShort: false, selectedId: null, detail: null, detailLoading: false, detailError: null, sameNumber: [], pickerOpen: false, previewId: null, isDemo: false, canCreate: false, canAddAddress: false, canUpdateAddress: false, creating: false, flash: null, showInactive: false, editing: false, changing: null, changeError: null, generation: 0 };
 // "Nuevo destinatario": what is typed, the records already on that number, and the API's last refusal.
 const create = { name: "", phone: "", email: "", saving: false, hits: [], hitsFor: null, result: null };
 // "Nueva dirección": what is typed, the pin dropped on the map, and the API's last refusal.
@@ -3880,25 +3880,30 @@ async function loadDirectory(reset) {
     // the list already on screen stays as it is (the admin does the same).
     dir.tooShort = filters === null;
     if (dir.tooShort) { renderDirectory(); return; }
-    if (reset) Object.assign(dir, { rows: [], cursor: null, hasMore: false, error: null, selectedId: null, detail: null, detailError: null, sameNumber: [], pickerOpen: false, previewId: null, isDemo: false });
+    if (reset) Object.assign(dir, { rows: [], cursor: null, hasMore: false, error: null, selectedId: null, detail: null, detailError: null, detailLoading: false, sameNumber: [], pickerOpen: false, previewId: null, isDemo: false, generation: dir.generation + 1 });
+    const generation = dir.generation;
     dir.loading = true; dir.error = null; renderDirectory();
     // Always by name: the admin's catalogue order. The API also offers created_at (oldest first).
     const params = new URLSearchParams({ limit: String(DIR_PAGE_SIZE), sort: "name" });
     if (filters.q) params.set("q", filters.q);
     if (filters.phone) params.set("phone", filters.phone);
     if (dir.cursor) params.set("cursor", dir.cursor);
+    let response = null;
+    let payload = null;
     try {
-        const response = await fetch(`/api/customers?${params}`);
-        const payload = await response.json().catch(() => null);
-        if (response.ok) {
-            dir.rows = dir.rows.concat(payload.data);
-            dir.cursor = payload.meta.next_cursor;
-            dir.hasMore = Boolean(payload.meta.has_more);
-        } else {
-            dir.error = { status: response.status, problem: payload };
-        }
+        response = await fetch(`/api/customers?${params}`);
+        payload = await response.json().catch(() => null);
     } catch {
-        dir.error = { status: 0, problem: null };
+        response = null;
+    }
+    // The sample data, or a newer search, took the list while this answer was on its way: it is stale.
+    if (generation !== dir.generation) return;
+    if (response && response.ok && payload) {
+        dir.rows = dir.rows.concat(payload.data);
+        dir.cursor = payload.meta.next_cursor;
+        dir.hasMore = Boolean(payload.meta.has_more);
+    } else {
+        dir.error = response && !response.ok ? { status: response.status, problem: payload } : { status: 0, problem: null };
     }
     dir.loading = false; dir.loaded = true;
     renderDirectory();
@@ -3932,19 +3937,28 @@ async function selectCustomer(id, { keep = false } = {}) {
         dir.sameNumber = dir.detail?.phone ? dir.rows.filter((r) => r.phone === dir.detail.phone && r.id !== id) : [];
         renderDirectory(); return;
     }
+    const generation = dir.generation;
+    const stale = () => generation !== dir.generation || dir.selectedId !== id;
     try {
         // The switched-off addresses travel only when asked for — and always are, like the admin's
         // card, which offers "Ver N direcciones inactivas" only when there are any.
         const response = await fetch(`/api/customers/${encodeURIComponent(id)}?include_inactive_addresses=true`);
         const payload = await response.json().catch(() => null);
+        // Another record, the sample data or a new search took the panel meanwhile: this answer is stale.
+        if (stale()) return;
         if (response.ok) dir.detail = payload.data;
         else dir.detailError = { status: response.status, problem: payload };
     } catch {
+        if (stale()) return;
         dir.detailError = { status: 0, problem: null };
     }
     // The other live records on this number — the admin's "N fichas en este número" — come from
     // the exact phone search, not from whatever page happens to be loaded.
-    if (dir.detail?.phone) dir.sameNumber = await liveRecordsOnPhone(dir.detail.phone, id);
+    if (dir.detail?.phone) {
+        const sameNumber = await liveRecordsOnPhone(dir.detail.phone, id);
+        if (stale()) return;
+        dir.sameNumber = sameNumber;
+    }
     dir.detailLoading = false;
     renderDirectory();
 }
@@ -4681,7 +4695,7 @@ document.addEventListener("keydown", (event) => {
     if (event.key === "Escape" && dir.previewId) { dir.previewId = null; renderDirectoryPreview(); }
 });
 document.getElementById("dir-demo-link").addEventListener("click", () => {
-    Object.assign(dir, { rows: DEMO_CUSTOMERS, cursor: null, hasMore: false, error: null, tooShort: false, selectedId: null, detail: null, detailError: null, sameNumber: [], pickerOpen: false, previewId: null, isDemo: true, loaded: true, loading: false, creating: false, flash: null });
+    Object.assign(dir, { rows: DEMO_CUSTOMERS, cursor: null, hasMore: false, error: null, tooShort: false, selectedId: null, detail: null, detailError: null, detailLoading: false, sameNumber: [], pickerOpen: false, previewId: null, isDemo: true, loaded: true, loading: false, creating: false, flash: null, generation: dir.generation + 1 });
     dirInput.value = "";
     renderDirectory();
 });
@@ -8310,7 +8324,7 @@ const nwFreshDetails = () => ({
     pod: true, pin: false, weight_g: "", length_cm: "", width_cm: "", height_cm: "", declared: "",
 });
 const nw = {
-    type: "delivery", origin: NW_DEFAULT_ORIGIN, step: 1, isDemo: false,
+    type: "delivery", origin: NW_DEFAULT_ORIGIN, step: 1, isDemo: false, generation: 0,
     branches: [], branchesLoaded: false, branchesLoading: false, branchError: null, branch: "",
     mode: "existing", q: "", results: [], searched: false, searching: false, searchError: null,
     customer: null, addressId: "",
@@ -8323,20 +8337,27 @@ let nwPin = null;
 let nwSearchTimer = null;
 
 async function loadBranches() {
+    const generation = nw.generation;
     nw.branchesLoading = true; nw.branchError = null; renderNewShipment();
+    let response = null;
+    let payload = null;
     try {
-        const response = await fetch("/api/branches");
-        const payload = await response.json().catch(() => null);
-        if (!response.ok) throw { status: response.status, problem: payload };
+        response = await fetch("/api/branches");
+        payload = await response.json().catch(() => null);
+    } catch {
+        response = null;
+    }
+    // The wizard started over — the sample data opened or closed — while this answer was on its way.
+    if (generation !== nw.generation) return;
+    if (response && response.ok && payload) {
         nw.branches = payload.data;
         const first = nw.branches.find((b) => b.active);
         if (!nw.branch && first) nw.branch = first.slug;
-    } catch (error) {
-        nw.branchError = error.status === undefined ? { status: 0, problem: null } : error;
-    } finally {
-        nw.branchesLoading = false; nw.branchesLoaded = true;
-        renderNewShipment();
+    } else {
+        nw.branchError = response && !response.ok ? { status: response.status, problem: payload } : { status: 0, problem: null };
     }
+    nw.branchesLoading = false; nw.branchesLoaded = true;
+    renderNewShipment();
 }
 
 /** The directory search the admin's wizard uses: a phone goes as ?phone=, anything else as ?q=. */
@@ -8351,20 +8372,23 @@ async function searchRecipients(catalog) {
     const params = new URLSearchParams({ limit: "20", sort: "name" });
     const phone = nwPhone(raw);
     if (!catalog) { if (phone) params.set("phone", phone); else params.set("q", raw); }
+    const generation = nw.generation;
     nw.searching = true; nw.searchError = null; renderNewShipment();
     try {
         const response = await fetch(`/api/customers?${params}`);
         const payload = await response.json().catch(() => null);
+        // The wizard started over — the sample data opened or closed — while this answer was on its way.
+        if (generation !== nw.generation) return;
         if (!response.ok) throw { status: response.status, problem: payload };
         // A courier's own shipment (no merchant) files its people among the direct recipients.
         nw.results = ACTOR === "courier" ? payload.data.filter((c) => !c.merchant) : payload.data;
     } catch (error) {
+        if (generation !== nw.generation) return;
         nw.searchError = error.status === undefined ? { status: 0, problem: null } : error;
         nw.results = [];
-    } finally {
-        nw.searching = false; nw.searched = true;
-        renderNewShipment();
     }
+    nw.searching = false; nw.searched = true;
+    renderNewShipment();
 }
 
 /** 8 local digits become +506…; an international number passes as typed without spaces. */
@@ -8810,12 +8834,14 @@ document.addEventListener("keydown", (event) => {
 });
 
 function resetNewShipment(keepBranches) {
+    // A new generation: whatever the old wizard still has on its way is stale when it lands.
     Object.assign(nw, {
         type: "delivery", origin: NW_DEFAULT_ORIGIN, step: 1, mode: "existing", q: "", results: [], searched: false,
+        searching: false, searchError: null, generation: nw.generation + 1,
         customer: null, addressId: "", inline: { name: "", phone: "", address_text: "", address_detail: "", location: null },
         details: nwFreshDetails(), result: null, submitting: false,
     });
-    if (!keepBranches) Object.assign(nw, { branches: [], branchesLoaded: false, branch: "" });
+    if (!keepBranches) Object.assign(nw, { branches: [], branchesLoaded: false, branchesLoading: false, branchError: null, branch: "" });
 }
 
 function newShipmentShown() {
