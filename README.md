@@ -11,6 +11,10 @@ request, track a shipment, handle errors — in five stacks.
 > ⚙️ **API reference (Scalar):** the live, always-current OpenAPI reference
 > lives at [`api.tupaquete.net/v1/docs`](https://api.tupaquete.net/v1/docs).
 > This repo complements it with working code and a built-in guide.
+>
+> 📄 **Getting started manual (Spanish, PDF):** [`docs/primeros-pasos.pdf`](docs/primeros-pasos.pdf)
+> — from a new account to the first route in the admin panel, a screenshot for every
+> step, and how to connect these examples to your own organization.
 
 ## Quickstart
 
